@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dashboard de Vendas E-commerce 2024</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg:        #0f1117;
+    --surface:   #1a1d27;
+    --surface2:  #22263a;
+    --border:    #2e3347;
+    --accent:    #4f8ef7;
+    --accent2:   #a78bfa;
+    --green:     #34d399;
+    --red:       #f87171;
+    --amber:     #fbbf24;
+    --text:      #e2e8f0;
+    --muted:     #64748b;
+    --font:      'Inter', sans-serif;
+    --mono:      'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    min-height: 100vh;
+    padding: 24px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .header-left h1 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .header-left p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+  .badge span { color: var(--green); font-weight: 600; }
+
+  /* ── FILTROS ── */
+  .filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    padding: 7px 16px;
+    font-size: 0.78rem;
+    font-family: var(--font);
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* ── KPI CARDS ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .15s;
+  }
+  .kpi:hover { transform: translateY(-2px); }
+  .kpi::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 12px 12px 0 0;
+  }
+  .kpi.blue::before   { background: var(--accent); }
+  .kpi.purple::before { background: var(--accent2); }
+  .kpi.green::before  { background: var(--green); }
+  .kpi.amber::before  { background: var(--amber); }
+
+  .kpi-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .kpi-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    font-family: var(--mono);
+    color: #fff;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .kpi-delta {
+    margin-top: 8px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .kpi-delta.up   { color: var(--green); }
+  .kpi-delta.down { color: var(--red); }
+
+  /* ── CHARTS GRID ── */
+  .charts-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .charts-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .card-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: 16px;
+  }
+  .chart-wrap { position: relative; height: 220px; }
+
+  /* ── TABELA ── */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  thead th {
+    text-align: left;
+    padding: 8px 12px;
+    color: var(--muted);
+    font-weight: 500;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background .1s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--surface2); }
+  tbody td { padding: 9px 12px; color: var(--text); }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+  .pill.high   { background: rgba(52,211,153,.15); color: var(--green); }
+  .pill.med    { background: rgba(251,191,36,.15);  color: var(--amber); }
+  .pill.low    { background: rgba(248,113,113,.15); color: var(--red); }
+
+  /* ── FOOTER ── */
+  footer {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  footer strong { color: var(--text); }
+
+  @media (max-width: 680px) {
+    body { padding: 14px; }
+    .charts-top, .charts-bottom { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <h1>📦 Vendas E-commerce — 2024</h1>
+    <p>Análise de desempenho por categoria, canal e período</p>
+  </div>
+  <div class="badge">Atualizado: <span>Dez/2024</span></div>
+</header>
+
+<div class="filters">
+  <button class="filter-btn active" onclick="setFilter('todos', this)">Todos os meses</button>
+  <button class="filter-btn" onclick="setFilter('q1', this)">Q1 (Jan–Mar)</button>
+  <button class="filter-btn" onclick="setFilter('q2', this)">Q2 (Abr–Jun)</button>
+  <button class="filter-btn" onclick="setFilter('q3', this)">Q3 (Jul–Set)</button>
+  <button class="filter-btn" onclick="setFilter('q4', this)">Q4 (Out–Dez)</button>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi blue">
+    <div class="kpi-label">Receita Total</div>
+    <div class="kpi-value" id="kpi-receita">R$ 0</div>
+    <div class="kpi-delta up" id="kpi-receita-delta">▲ +18,4% vs 2023</div>
+  </div>
+  <div class="kpi purple">
+    <div class="kpi-label">Pedidos</div>
+    <div class="kpi-value" id="kpi-pedidos">0</div>
+    <div class="kpi-delta up" id="kpi-pedidos-delta">▲ +12,1% vs 2023</div>
+  </div>
+  <div class="kpi green">
+    <div class="kpi-label">Ticket Médio</div>
+    <div class="kpi-value" id="kpi-ticket">R$ 0</div>
+    <div class="kpi-delta up" id="kpi-ticket-delta">▲ +5,6% vs 2023</div>
+  </div>
+  <div class="kpi amber">
+    <div class="kpi-label">Taxa de Conversão</div>
+    <div class="kpi-value" id="kpi-conv">0%</div>
+    <div class="kpi-delta down" id="kpi-conv-delta">▼ −0,3pp vs 2023</div>
+  </div>
+</div>
+
+<div class="charts-top">
+  <div class="card">
+    <div class="card-title">Receita Mensal (R$)</div>
+    <div class="chart-wrap"><canvas id="chartReceita"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Vendas por Canal</div>
+    <div class="chart-wrap"><canvas id="chartCanal"></canvas></div>
+  </div>
+</div>
+
+<div class="charts-bottom">
+  <div class="card">
+    <div class="card-title">Top Categorias — Receita</div>
+    <div class="chart-wrap"><canvas id="chartCat"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Top 8 Produtos</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Receita</th>
+            <th>Qtd</th>
+            <th>Perf.</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-produtos"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Desenvolvido por <strong>Lucas Ramos Alves</strong> · Dados simulados para fins de portfólio · 2024
+</footer>
+
+<script>
+// ── DADOS ─────────────────────────────────────────────────────────────────────
+const meses = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+
+const receitaMensal = [
+  182400, 195300, 210800,   // Q1
+  224500, 198700, 231600,   // Q2
+  245800, 252100, 238400,   // Q3
+  268900, 310400, 389200,   // Q4 — Black Friday / Natal
+];
+
+const pedidosMensal = [
+  1240, 1310, 1450,
+  1520, 1380, 1590,
+  1680, 1720, 1640,
+  1850, 2140, 2680,
+];
+
+const canais = { 'App Mobile': 38, 'Site Desktop': 29, 'Marketplace': 21, 'Redes Sociais': 12 };
+
+const categorias = {
+  'Eletrônicos':    712400,
+  'Moda':          498700,
+  'Casa & Deco':   387200,
+  'Esportes':      298500,
+  'Beleza':        241800,
+  'Livros':        109300,
+};
+
+const produtos = [
+  { nome: 'Fone Bluetooth Pro', receita: 148200, qtd: 987,  perf: 'high' },
+  { nome: 'Tênis Runner X',     receita: 132500, qtd: 854,  perf: 'high' },
+  { nome: 'Smart Watch V3',     receita: 124800, qtd: 623,  perf: 'high' },
+  { nome: 'Mochila Urban',      receita:  98400, qtd: 1204, perf: 'med'  },
+  { nome: 'Caixa de Som BT',    receita:  87600, qtd: 740,  perf: 'med'  },
+  { nome: 'Luminária LED',      receita:  76200, qtd: 893,  perf: 'med'  },
+  { nome: 'Câmera de Ação',     receita:  64500, qtd: 318,  perf: 'low'  },
+  { nome: 'Kit Skincare',       receita:  58900, qtd: 672,  perf: 'low'  },
+];
+
+// ── FILTROS ───────────────────────────────────────────────────────────────────
+const quarters = { todos:[0,11], q1:[0,2], q2:[3,5], q3:[6,8], q4:[9,11] };
+let currentFilter = 'todos';
+
+function setFilter(q, btn) {
+  currentFilter = q;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updateAll();
+}
+
+function slice(arr) {
+  const [s, e] = quarters[currentFilter];
+  return arr.slice(s, e + 1);
+}
+
+// ── KPIs ──────────────────────────────────────────────────────────────────────
+function fmt(n) {
+  if (n >= 1e6) return 'R$ ' + (n/1e6).toFixed(2).replace('.',',') + 'M';
+  if (n >= 1e3) return 'R$ ' + (n/1e3).toFixed(1).replace('.',',') + 'K';
+  return 'R$ ' + n.toLocaleString('pt-BR');
+}
+
+function updateKPIs() {
+  const rec = slice(receitaMensal).reduce((a,b) => a+b, 0);
+  const ped = slice(pedidosMensal).reduce((a,b) => a+b, 0);
+  document.getElementById('kpi-receita').textContent = fmt(rec);
+  document.getElementById('kpi-pedidos').textContent = ped.toLocaleString('pt-BR');
+  document.getElementById('kpi-ticket').textContent  = 'R$ ' + Math.round(rec/ped).toLocaleString('pt-BR');
+  const conv = (3.2 - (currentFilter === 'q4' ? -0.4 : 0)).toFixed(1);
+  document.getElementById('kpi-conv').textContent    = conv + '%';
+}
+
+// ── CHARTS ────────────────────────────────────────────────────────────────────
+const BLUE   = '#4f8ef7';
+const PURPLE = '#a78bfa';
+const GREEN  = '#34d399';
+const AMBER  = '#fbbf24';
+const MUTED  = '#2e3347';
+
+const defaults = {
+  plugins: { legend: { display: false } },
+  scales: {
+    x: { grid: { color: MUTED }, ticks: { color: '#64748b', font: { size: 10 } } },
+    y: { grid: { color: MUTED }, ticks: { color: '#64748b', font: { size: 10 } } },
+  },
+};
+
+let chartReceita, chartCanal, chartCat;
+
+function buildReceita() {
+  const ctx = document.getElementById('chartReceita').getContext('2d');
+  const grad = ctx.createLinearGradient(0, 0, 0, 220);
+  grad.addColorStop(0, 'rgba(79,142,247,.35)');
+  grad.addColorStop(1, 'rgba(79,142,247,.02)');
+  chartReceita = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: slice(meses),
+      datasets: [{
+        data: slice(receitaMensal),
+        borderColor: BLUE, backgroundColor: grad,
+        borderWidth: 2.5, fill: true,
+        tension: 0.4, pointRadius: 4, pointBackgroundColor: BLUE,
+      }]
+    },
+    options: {
+      ...defaults,
+      scales: {
+        x: defaults.scales.x,
+        y: { ...defaults.scales.y, ticks: { ...defaults.scales.y.ticks,
+          callback: v => 'R$' + (v/1000).toFixed(0) + 'K' } }
+      }
+    }
+  });
+}
+
+function buildCanal() {
+  const ctx = document.getElementById('chartCanal').getContext('2d');
+  chartCanal = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: Object.keys(canais),
+      datasets: [{ data: Object.values(canais),
+        backgroundColor: [BLUE, PURPLE, GREEN, AMBER],
+        borderWidth: 0, hoverOffset: 6 }]
+    },
+    options: {
+      plugins: {
+        legend: {
+          display: true, position: 'right',
+          labels: { color: '#94a3b8', font: { size: 11 }, boxWidth: 12, padding: 10 }
+        }
+      },
+      cutout: '68%',
+    }
+  });
+}
+
+function buildCat() {
+  const ctx = document.getElementById('chartCat').getContext('2d');
+  const sorted = Object.entries(categorias).sort((a,b) => b[1]-a[1]);
+  chartCat = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: sorted.map(d => d[0]),
+      datasets: [{
+        data: sorted.map(d => d[1]),
+        backgroundColor: [BLUE, PURPLE, GREEN, AMBER, '#f472b6', MUTED],
+        borderRadius: 6, borderSkipped: false,
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      ...defaults,
+      scales: {
+        x: { ...defaults.scales.x, ticks: { ...defaults.scales.x.ticks,
+          callback: v => 'R$' + (v/1000).toFixed(0) + 'K' } },
+        y: defaults.scales.y,
+      }
+    }
+  });
+}
+
+function buildTabela() {
+  const tbody = document.getElementById('tabela-produtos');
+  tbody.innerHTML = produtos.map(p => `
+    <tr>
+      <td>${p.nome}</td>
+      <td style="font-family:var(--mono);font-size:.75rem">R$ ${p.receita.toLocaleString('pt-BR')}</td>
+      <td style="color:var(--muted)">${p.qtd.toLocaleString('pt-BR')}</td>
+      <td><span class="pill ${p.perf}">${p.perf==='high'?'Alto':p.perf==='med'?'Médio':'Baixo'}</span></td>
+    </tr>
+  `).join('');
+}
+
+// ── UPDATE ALL ────────────────────────────────────────────────────────────────
+function updateAll() {
+  updateKPIs();
+  chartReceita.data.labels   = slice(meses);
+  chartReceita.data.datasets[0].data = slice(receitaMensal);
+  chartReceita.update();
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+updateKPIs();
+buildReceita();
+buildCanal();
+buildCat();
+buildTabela();
+</script>
+</body>
+</html>
+
