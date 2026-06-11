@@ -1,0 +1,101 @@
+id_funcionario,nome,genero,departamento,cargo,salario,data_admissao,data_demissao,status,avaliacao_desempenho,estado
+1,Larissa Ferreira,F,Operações,Assistente Operacional,2900,2022-02-05,,Ativo,4.0,SC
+2,Bruno Costa,M,Tecnologia,Suporte TI,6400,2021-05-06,,Ativo,2.1,SP
+3,Larissa Gomes,F,Operações,Gerente Operacional,5700,2021-01-01,,Ativo,4.1,MG
+4,Mariana Oliveira,F,RH,Analista de RH,4500,2018-12-03,,Ativo,4.5,BA
+5,Mariana Martins,F,RH,Analista de RH,6800,2023-05-06,,Ativo,4.5,BA
+6,Rafael Ferreira,M,RH,Gerente de RH,4400,2020-12-02,,Ativo,4.6,RS
+7,Camila Carvalho,F,RH,Recrutador,6400,2019-10-04,2021-08-24,Desligado,4.1,SP
+8,Marcos Pereira,M,Marketing,Gerente de Marketing,4600,2017-07-06,,Ativo,5.0,SC
+9,Marcos Santos,M,Comercial,Supervisor de Vendas,4600,2019-07-06,,Ativo,2.2,BA
+10,Débora Gomes,F,Operações,Coordenador,3700,2022-09-03,,Ativo,2.7,SC
+11,Tatiana Martins,F,Marketing,Designer,7300,2019-10-04,,Ativo,3.5,SP
+12,Leonardo Moura,M,Tecnologia,Analista de Dados Jr,5200,2023-07-05,,Ativo,3.8,PR
+13,Diego Dias,M,Marketing,Designer,8400,2020-03-07,,Ativo,2.3,RS
+14,André Ribeiro,M,Comercial,Analista Comercial,3200,2022-05-06,,Ativo,4.6,RJ
+15,Eduardo Pereira,M,Operações,Gerente Operacional,5400,2024-04-05,,Ativo,3.5,SP
+16,Caio Oliveira,M,RH,Recrutador,4600,2023-02-05,,Ativo,4.4,SC
+17,Camila Rodrigues,F,Comercial,Vendedor,6000,2018-10-04,,Ativo,4.3,SP
+18,Eduardo Gomes,M,Operações,Coordenador,4500,2017-12-03,,Ativo,2.7,MG
+19,Larissa Silva,F,Tecnologia,Suporte TI,7000,2023-02-05,2023-09-03,Desligado,2.7,SP
+20,Priscila Costa,F,RH,Analista de RH,5800,2022-02-05,,Ativo,3.7,SP
+21,Leonardo Carvalho,M,Financeiro,Contador,5000,2018-07-06,,Ativo,4.6,SP
+22,Rafael Martins,M,Operações,Gerente Operacional,6900,2019-12-03,,Ativo,2.6,SC
+23,Natália Ferreira,F,Financeiro,Analista Financeiro,6300,2023-06-05,,Ativo,2.3,SC
+24,Felipe Araújo,M,Tecnologia,Analista de Dados Jr,8700,2017-06-06,,Ativo,4.6,SP
+25,Vanessa Gomes,F,Comercial,Analista Comercial,3200,2020-07-05,2024-10-12,Desligado,5.0,SC
+26,Pedro Costa,M,Operações,Gerente Operacional,4800,2024-04-05,2024-10-02,Desligado,4.2,SP
+27,Camila Santos,F,Tecnologia,Suporte TI,6600,2023-11-02,,Ativo,3.8,SP
+28,Larissa Cavalcante,F,Financeiro,Analista Financeiro,9200,2024-04-05,,Ativo,3.3,BA
+29,Beatriz Nascimento,F,Marketing,Gerente de Marketing,5300,2021-09-03,,Ativo,2.4,RJ
+30,Carlos Gomes,M,Financeiro,Contador,9100,2023-12-02,,Ativo,2.6,RJ
+31,Eduardo Alves,M,Comercial,Analista Comercial,7000,2022-06-05,,Ativo,4.1,BA
+32,Aline Souza,F,Operações,Gerente Operacional,2800,2022-09-03,,Ativo,4.7,SC
+33,Gustavo Costa,M,Comercial,Analista Comercial,4400,2020-05-06,,Ativo,2.8,SP
+34,Fernanda Silva,F,Tecnologia,Suporte TI,6400,2019-11-03,2021-08-24,Desligado,2.5,PR
+35,Diego Oliveira,M,Marketing,Gerente de Marketing,5800,2022-05-06,,Ativo,4.5,BA
+36,Pedro Carvalho,M,Marketing,Analista de Marketing,5800,2024-08-03,,Ativo,4.0,SP
+37,Viviane Lima,F,RH,Gerente de RH,7500,2021-11-02,,Ativo,4.6,SP
+38,Larissa Rodrigues,F,Comercial,Supervisor de Vendas,7200,2022-02-05,,Ativo,3.1,SP
+39,Caroline Alves,F,Financeiro,Analista Financeiro,5100,2021-10-03,,Ativo,4.0,RS
+40,Caroline Ribeiro,F,RH,Recrutador,7400,2018-03-08,,Ativo,3.0,SP
+41,Fernanda Souza,F,Tecnologia,Desenvolvedor Jr,5300,2018-08-05,2022-05-16,Desligado,3.3,SC
+42,André Santos,M,Tecnologia,Desenvolvedor Jr,8500,2019-01-02,,Ativo,4.8,SC
+43,Lucas Carvalho,M,Operações,Gerente Operacional,6700,2018-12-03,2022-11-12,Desligado,3.9,SP
+44,Leonardo Nascimento,M,Operações,Coordenador,4900,2018-02-06,,Ativo,3.7,SP
+45,Felipe Moura,M,Financeiro,Gerente Financeiro,9200,2020-07-05,,Ativo,4.5,RJ
+46,Viviane Nascimento,F,RH,Analista de RH,5400,2017-06-06,,Ativo,4.0,SC
+47,Pedro Ribeiro,M,Financeiro,Gerente Financeiro,4900,2019-12-03,,Ativo,4.0,SP
+48,Gabriel Moura,M,Comercial,Vendedor,3300,2023-06-05,,Ativo,4.7,BA
+49,Débora Ferreira,F,Comercial,Supervisor de Vendas,6200,2022-03-07,2022-09-03,Desligado,4.7,SP
+50,Vinícius Gomes,M,Financeiro,Analista Financeiro,5000,2024-05-05,,Ativo,4.8,SP
+51,Vinícius Dias,M,Financeiro,Analista Financeiro,8400,2019-06-06,,Ativo,4.4,SC
+52,Gabriel Gomes,M,Financeiro,Gerente Financeiro,6500,2020-10-03,2022-08-24,Desligado,4.3,SC
+53,Juliana Alves,F,Financeiro,Gerente Financeiro,5300,2021-09-03,,Ativo,3.0,SC
+54,Patrícia Costa,F,Tecnologia,Analista de Dados Jr,5200,2023-07-05,,Ativo,3.0,PR
+55,Débora Cavalcante,F,Financeiro,Analista Financeiro,5100,2024-04-05,,Ativo,3.4,MG
+56,Sabrina Dias,F,RH,Recrutador,7300,2021-06-05,,Ativo,2.8,PR
+57,Rodrigo Pereira,M,Tecnologia,Desenvolvedor Jr,6000,2017-11-03,,Ativo,3.6,RS
+58,Leonardo Lima,M,Marketing,Gerente de Marketing,6900,2017-11-03,,Ativo,2.8,MG
+59,Vanessa Araújo,F,Comercial,Analista Comercial,4600,2020-12-02,,Ativo,2.1,SC
+60,Rafael Silva,M,Tecnologia,Desenvolvedor Jr,5500,2021-10-03,,Ativo,3.9,SP
+61,Beatriz Gomes,F,Comercial,Analista Comercial,6100,2020-08-04,,Ativo,3.8,SP
+62,Pedro Cavalcante,M,Comercial,Analista Comercial,3700,2018-07-06,2021-01-21,Desligado,2.2,SP
+63,Igor Souza,M,Tecnologia,Suporte TI,8000,2024-08-03,,Ativo,3.3,MG
+64,Leonardo Barbosa,M,Tecnologia,Suporte TI,7400,2023-07-05,,Ativo,3.9,PR
+65,Vinícius Rodrigues,M,Operações,Assistente Operacional,4600,2017-06-06,,Ativo,4.5,BA
+66,André Gomes,M,RH,Recrutador,7300,2021-06-05,,Ativo,3.8,RS
+67,Camila Barbosa,F,RH,Analista de RH,5700,2021-08-04,,Ativo,3.0,BA
+68,Beatriz Oliveira,F,Operações,Coordenador,5100,2021-02-05,,Ativo,3.5,SP
+69,Natália Silva,F,Operações,Coordenador,5500,2023-09-03,,Ativo,3.2,SP
+70,Sabrina Ribeiro,F,RH,Gerente de RH,6100,2019-07-06,2022-11-17,Desligado,3.0,PR
+71,Lucas Nascimento,M,RH,Recrutador,4600,2023-02-05,,Ativo,4.9,SP
+72,Tatiana Ribeiro,F,Comercial,Vendedor,6400,2020-12-02,,Ativo,2.9,MG
+73,Patrícia Rodrigues,F,Comercial,Analista Comercial,3300,2024-12-31,,Ativo,2.9,SP
+74,Caio Alves,M,Operações,Coordenador,3200,2017-06-06,,Ativo,3.0,SP
+75,Rodrigo Barbosa,M,RH,Recrutador,4000,2023-04-06,2023-11-02,Desligado,2.5,BA
+76,Henrique Araújo,M,RH,Analista de RH,8000,2021-05-06,,Ativo,3.4,PR
+77,Tatiana Moura,F,RH,Gerente de RH,8000,2024-04-05,2024-10-02,Desligado,4.8,SP
+78,Felipe Ferreira,M,Operações,Assistente Operacional,3900,2022-05-06,,Ativo,2.5,RS
+79,Fernanda Ferreira,F,Financeiro,Gerente Financeiro,7300,2020-02-06,,Ativo,4.1,PR
+80,Tatiana Costa,F,Tecnologia,Suporte TI,5600,2018-12-03,,Ativo,2.7,SP
+81,Pedro Moura,M,RH,Analista de RH,3800,2020-06-05,,Ativo,3.4,RJ
+82,Sabrina Barbosa,F,Operações,Coordenador,6800,2017-12-03,,Ativo,2.1,RS
+83,Bruno Ferreira,M,Operações,Coordenador,5300,2024-03-06,,Ativo,3.7,SP
+84,Camila Cavalcante,F,Financeiro,Gerente Financeiro,7600,2018-03-08,,Ativo,4.9,PR
+85,Diego Pereira,M,RH,Recrutador,5000,2019-07-06,2022-07-20,Desligado,2.9,RS
+86,Vanessa Nascimento,F,Marketing,Analista de Marketing,5900,2023-07-05,,Ativo,4.5,SP
+87,Lucas Ribeiro,M,Operações,Gerente Operacional,4700,2019-04-07,,Ativo,3.9,SP
+88,Natália Barbosa,F,Comercial,Analista Comercial,5600,2024-01-01,2024-10-27,Desligado,4.4,SP
+89,Juliana Ferreira,F,RH,Gerente de RH,3600,2023-06-05,,Ativo,3.9,SP
+90,André Araújo,M,Financeiro,Gerente Financeiro,5600,2017-06-06,,Ativo,3.4,SP
+91,Patrícia Oliveira,F,Financeiro,Analista Financeiro,9100,2020-07-05,,Ativo,4.8,SC
+92,Tatiana Cavalcante,F,RH,Analista de RH,4800,2017-11-03,,Ativo,3.6,MG
+93,Natália Nascimento,F,RH,Gerente de RH,6900,2021-02-05,,Ativo,3.7,SP
+94,Débora Martins,F,Financeiro,Analista Financeiro,5700,2022-06-05,,Ativo,2.4,BA
+95,Mariana Ribeiro,F,RH,Analista de RH,7400,2018-01-02,2019-12-23,Desligado,3.2,SP
+96,Amanda Moura,F,Tecnologia,Desenvolvedor Jr,8000,2018-03-08,,Ativo,4.6,SC
+97,Sabrina Santos,F,Financeiro,Contador,7400,2023-10-03,2024-07-29,Desligado,5.0,SP
+98,Diego Gomes,M,Financeiro,Analista Financeiro,8200,2022-02-05,,Ativo,4.7,SP
+99,Letícia Lima,F,RH,Analista de RH,4800,2021-05-06,,Ativo,3.7,SP
+100,Viviane Ferreira,F,Comercial,Vendedor,3500,2017-04-07,,Ativo,2.7,RJ
